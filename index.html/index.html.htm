@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey, ZYRONE!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ADD THIS AT THE VERY BOTTOM */
+
+.line {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.6s ease;
+}
+
+.line.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter {
+    text-align: justify;
+}
+body {
+    margin: 0;
+    text-align: center;
+    background: #f5efe6;
+    overflow: hidden;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.active { opacity: 1; z-index: 1; }
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #7a5c58;
+    margin-bottom: 25px;
+}
+
+p.main {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    margin: 6px;
+    color: #5c5148;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #8c8379;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    box-shadow: 0 0 15px rgba(140,131,121,0.6);
+    transform: scale(1.05);
+}
+
+.story-container img {
+    width: 260px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    opacity: 0;
+    transition: 0.8s;
+}
+.story-container img.show { opacity: 1; }
+
+.caption-box {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    font-family: 'Poppins';
+    margin-bottom: 10px;
+}
+
+/* ENVELOPE */
+.envelope {
+    width: 220px;
+    height: 140px;
+    background: #e6ddd4;
+    position: relative;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #d6ccc2;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transition: 0.6s;
+    transform-origin: top;
+}
+
+.heart-seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 22px;
+}
+
+.letter {
+    opacity: 0;
+    max-width: 80%;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    font-family: 'Poppins';
+    font-size: 15px;
+    margin-top: 25px;
+    line-height: 1.6;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: 1s;
+}
+
+.show-letter {
+    opacity: 1;
+}
+
+/* FINAL PAGE */
+.final {
+    font-family: 'Playfair Display';
+    font-size: 42px;
+    color: #6e6259;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(140,131,121,0.4); }
+    to { text-shadow: 0 0 30px rgba(140,131,121,1); }
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh) scale(0.5); }
+    to { transform: translateY(-10vh) scale(1.2); }
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+    <h1>Hey, Zyrone Cuevas Bautista!</h1>
+<p class="main" style="font-style: italic; margin-bottom: 5px;">
+    I made something for you…
+</p>
+
+<p class="main" style="margin-top: 0;">
+Do you want to see it? Then say 
+<span style="color:#d46a6a; font-weight:bold;">“Please, Master”</span> HAHAHA. Kidding aside, kindly write the date today hehe.
+</p>
+
+<div style="margin-top: 10px;">
+    <input type="text" id="dateInput" placeholder="MM/DD/YYYY"
+        style="padding:10px; border-radius:8px; border:1px solid #ccc;">
+</div>
+
+<button onclick="unlock()" style="margin-top:8px; font-weight:bold;">
+    Unlock🫡
+</button>
+</div>
+
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>SURPRISED✨</h1>
+
+    <div class="story-container">
+        <img id="storyimage" src="photo1.jpg">
+        <div class="caption-box" id="caption">Tada!!!</div>
+        <button onclick="nextStory()">Next ➡️</button>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>Open the letter🫣</h1>
+
+    <!-- BUTTONS (same column + spaced) -->
+    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+        <button onclick="openLetter()">Yes</button>
+        <button onclick="openLetter()">Yes na yes😏</button>
+    </div>
+
+    <!-- AESTHETIC ENVELOPE -->
+    <div class="envelope" onclick="openLetter()">
+        <div class="flap" id="flap"></div>
+        <div class="heart-seal">💌</div>
+    </div>
+
+    <!-- LETTER -->
+    <div class="letter" id="letter">
+
+    <p class="line">Hello again,</p>
+
+    <p class="line">
+    I’m still practicing coding hahaha, but I wanted to make something special for you.
+    </p>
+
+    <p class="line">
+    Do you still remember the day you first messaged me? Medyo makapal kapal rin ang mukha mo para i-chat ako at magpa-add ah? HAHAHA. That same week, you asked me to meet and coincidentally, it was <i>February 14</i>. I honestly thought it would just be another boring date, but I ended up really enjoying your company.
+    </p>
+
+    <p class="line">
+    And now, here we are and alam natin pareho na medyo gaya-gaya ka talaga sakin hahaha. Kidding aside, I just want you to know that I truly appreciate you. I enjoy every chika you share, your presence, and the moments we spend together.
+    </p>
+
+    <p class="line">
+    I may not always say it, but I’m here for you. As you grow, as you chase your goals, and in whatever path you choose to take. I’ll be here, supporting you quietly and sincerely.
+    </p>
+
+    <p class="line"><i>God bless you always, Zy.</i></p>
+
+    <p class="line"><i>Best Regards,</i></p>
+
+    <p class="line" style="color:green; font-weight:bold; margin-bottom:0;">
+    Hannah Lei C. Alvarado, RPm, CHRA, MAGC
+</p>
+
+<p class="line" style="margin-top:0;">
+    Guidance Associate, University Guidance Center<br>
+    School of Computing<br>
+    Holy Angel University
+</p>
+</div>
+
+<button onclick="transitionPage(4)" style="margin-top:20px;">
+    Continue💖
+</button>
+</div>
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <div class="final">Let’s make it official, Hon!❤️</div>
+</div>
+
+<script>
+let currentIndex = 0;
+;
+
+const images = ["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg","photo6.jpg","photo7.jpg","photo8.jpg","photo9.jpg","photo10.jpg"];
+
+const captions = ["Tada!!!","Mukhang may binabalak ka talaga rito pero you still look cutie hahaha","Oops, candid shot","Kinabahan ako rito, akala ko someone na related sa student hahaha","At nag pa-add pa nga","1st meet","Go lang sa lahat ng trip","I appreciated your effort, Zy.","Niloloko na tayo lahat lahat pero tumatawa ka parin. Hindi ko alam if maaasar or matatawa ako dahil wala kang ma-gets HAHAHA","At late na ngang naka-uwi. However, that was the day when I realized I was really into you."];
+
+function unlock(){
+    if(document.getElementById("dateInput").value !== ""){
+        document.getElementById("bgMusic").play();
+        transitionPage(2);
+        setTimeout(()=>{document.getElementById("storyimage").classList.add("show");},300);
+    }
+}
+
+function nextStory(){
+    currentIndex++;
+    if(currentIndex < images.length){
+        let img = document.getElementById("storyimage");
+        img.classList.remove("show");
+        setTimeout(()=>{
+            img.src = images[currentIndex];
+            document.getElementById("caption").innerText = captions[currentIndex];
+            img.classList.add("show");
+        },200);
+    } else {
+        transitionPage(3);
+    }
+}
+
+function openLetter(){
+    if (window.letterOpened) return;
+    window.letterOpened = true;
+
+    document.getElementById("flap").style.transform = "rotateX(180deg)";
+
+    const letter = document.getElementById("letter");
+    const lines = document.querySelectorAll("#letter .line");
+
+    letter.classList.add("show-letter");
+
+    lines.forEach((line, index) => {
+        setTimeout(() => {
+            line.classList.add("show");
+        }, index * 600);
+    });
+}
+
+function transitionPage(page){
+    document.querySelector('.active').classList.remove('active');
+    setTimeout(()=>{
+        document.getElementById('page'+page).classList.add('active');
+        if(page === 4) createHearts();
+    },500);
+}
+
+function createHearts(){
+    setInterval(()=>{
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random()*100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    },300);
+}
+</script>
+
+</body>
+</html>
